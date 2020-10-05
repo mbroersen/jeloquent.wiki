@@ -8,22 +8,7 @@ npm i jeloquent
 ```js
 import {BelongsTo, Model, Field, HasMany, HasManyThrough} from 'jeloquent';
 
-class Comment extends Model {
-
-    constructor() {
-        const fields = [
-            new Field('id', true),
-            new Field('title'),
-            new Field('text'),
-            new Field('user_id'),
-            new BelongsTo(User),
-        ];
-
-        super(fields);
-    }
-}
-
-class User extends Model {
+export class User extends Model {
     constructor() {
         const fields = [
             new Field('id', true),
@@ -36,7 +21,7 @@ class User extends Model {
     }
 }
 
-export default class Team extends Model {
+export Team extends Model {
 
     constructor() {
         const fields = [
@@ -50,10 +35,19 @@ export default class Team extends Model {
     }
 }
 
-export {
-    Comment,
-    User,
-    Team
+export Comment extends Model {
+
+    constructor() {
+        const fields = [
+            new Field('id', true),
+            new Field('title'),
+            new Field('text'),
+            new Field('user_id'),
+            new BelongsTo(User),
+        ];
+
+        super(fields);
+    }
 }
 
 ```
