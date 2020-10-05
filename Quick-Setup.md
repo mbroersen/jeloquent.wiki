@@ -5,10 +5,12 @@ npm i jeloquent
 ```
 
 ## Create classes
-```js
+
+`Models.js`
+```js 
 import {BelongsTo, Model, Field, HasMany, HasManyThrough} from 'jeloquent';
 
-export class User extends Model {
+class User extends Model {
     constructor() {
         const fields = [
             new Field('id', true),
@@ -21,7 +23,7 @@ export class User extends Model {
     }
 }
 
-export Team extends Model {
+class Team extends Model {
 
     constructor() {
         const fields = [
@@ -35,7 +37,7 @@ export Team extends Model {
     }
 }
 
-export Comment extends Model {
+class Comment extends Model {
 
     constructor() {
         const fields = [
@@ -50,10 +52,17 @@ export Comment extends Model {
     }
 }
 
+export {
+    Team,
+    User,
+    Comment,
+}
+
 ```
 
 ## Setup store
 
+`Store.js`
 ```js
 import {Database, Store} from 'jeloquent';
 import {User, Team, Comment} from './Models.js';
