@@ -75,7 +75,7 @@ store.add(new Database('app', models));
 store.use('app');
 ```
 
-## Insert a array of json data object
+## Insert a array of json data objects
 
 ```js
 
