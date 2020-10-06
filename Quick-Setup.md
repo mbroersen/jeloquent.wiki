@@ -105,7 +105,7 @@ export {
 `Store.js`
 ```js
 import {Database, Store} from 'jeloquent';
-import {User, Team, Comment} from './Models.js';
+import {User, Team, Comment, Avatar} from './Models.js';
 
 const models = [
     User,
@@ -126,7 +126,7 @@ store.use('app');
 User.insert(dataUsers);
 Team.insert(dataTeams);
 Comment.insert(dataComments);
-Avatar.insert(dataComments);
+Avatar.insert(dataAvatars);
 
 ```
 
