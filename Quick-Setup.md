@@ -8,7 +8,7 @@ npm i jeloquent
 
 `Models.js`
 ```js 
-import {BelongsTo, Model, Field, HasMany, HasManyThrough, MorphOne, MorphTo} from 'jeloquent';
+import {BelongsTo, Model, Field, HasMany, HasOne, HasManyThrough, MorphOne, MorphTo} from 'jeloquent';
 
 /**
 *   Has id as primary key
@@ -16,6 +16,7 @@ import {BelongsTo, Model, Field, HasMany, HasManyThrough, MorphOne, MorphTo} fro
 *   Can access related Comments by calling .comments
 *   Can access Team by calling .team
 *   Can access Avatar by calling .avatar
+*   Can access UserAdress by calling .useraddress
 **/
 class User extends Model {
     constructor() {
@@ -26,10 +27,32 @@ class User extends Model {
             new BelongsTo(Team),
             new HasMany(Comment),
             new MorphOne(Avatar),
+            new HasOne(UserAddress),
         ];
         super(fields);
     }
 }
+
+/**
+*   Has id as primary key
+*   Has user_id index
+*   Can access User by calling .user
+**/
+class UserAddress extends Model{
+
+    constructor() {
+        const fields = [
+            new Field('id', true),
+            new Field('city'),
+            new Field('street'),
+            new Field('house_number'),
+            new Field('user_id'),
+            new BelongsTo(User),
+        ];
+        super(fields);
+    }
+}
+
 
 /**
 *   Has id as primary key
@@ -96,6 +119,7 @@ export {
     User,
     Comment,
     Avatar,
+    UserAddress,
 }
 
 ```
@@ -127,6 +151,6 @@ User.insert(dataUsers);
 Team.insert(dataTeams);
 Comment.insert(dataComments);
 Avatar.insert(dataAvatars);
-
+UserAddress.insert(dataUserAddress);
 ```
 
