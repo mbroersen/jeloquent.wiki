@@ -98,7 +98,7 @@ class Comment extends Model {
 
 /**
  * Has composed primary key {avatar_id: '', avatar_type: ''}
- * Can access parent object by calling .myParent
+ * Can access parent object by calling .my_parent
  *
  */
 class Avatar extends Model {
