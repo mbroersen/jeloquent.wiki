@@ -16,7 +16,7 @@ import {BelongsTo, Model, Field, HasMany, HasOne, HasManyThrough, MorphOne, Morp
 *   Can access related Comments by calling .comments
 *   Can access Team by calling .team
 *   Can access Avatar by calling .avatar
-*   Can access UserAdress by calling .useraddress
+*   Can access UserAdress by calling .user_address
 **/
 class User extends Model {
     constructor() {
@@ -98,7 +98,7 @@ class Comment extends Model {
 
 /**
  * Has composed primary key {avatar_id: '', avatar_type: ''}
- * Can access parent object by calling .myParent
+ * Can access parent object by calling .my_parent
  *
  */
 class Avatar extends Model {
@@ -107,7 +107,7 @@ class Avatar extends Model {
             new Field('img_url'),
             new Field('avatar_id', true),
             new Field('avatar_type', true),
-            new MorphTo('myParent'),
+            new MorphTo('my_parent'),
         ];
 
         super(fields);
