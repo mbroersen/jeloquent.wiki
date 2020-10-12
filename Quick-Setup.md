@@ -23,7 +23,7 @@ class User extends Model {
         const fields = [
             new Field('id', true),
             new Field('name'),
-            new Field('team_id'),
+            //new Field('team_id'), added by BelongsTo Relation
             new BelongsTo(Team),
             new HasMany(Comment),
             new MorphOne(Avatar),
@@ -46,7 +46,7 @@ class UserAddress extends Model{
             new Field('city'),
             new Field('street'),
             new Field('house_number'),
-            new Field('user_id'),
+            //new Field('user_id'), added by BelongsTo Relation
             new BelongsTo(User),
         ];
         super(fields);
@@ -88,7 +88,7 @@ class Comment extends Model {
             new Field('id', true),
             new Field('title'),
             new Field('text'),
-            new Field('user_id'),
+            //new Field('user_id'), added by BelongsTo Relation
             new BelongsTo(User),
         ];
 
