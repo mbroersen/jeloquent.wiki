@@ -32,7 +32,7 @@ User.className()
 
 addIndex(name): `adds custom index in table of field.name`
 ```js
-// a index is created on name
+//an index is created on name
 User.addIndex('name');
 ```
 
