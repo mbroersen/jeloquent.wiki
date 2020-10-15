@@ -1,4 +1,7 @@
 # Class
+```js
+import {Field} from 'jeloquent';
+```
 
 Field: `Should be used to fill fields array of model Model constructor`
 
