@@ -12,7 +12,7 @@ class User extends Model {
         const fields = [
             new Field('id', true), //name, isPrimary
             new Field('name'), //name, isPrimary = false
-            //new Field('team_id') // added be BelongsTo
+            //new Field('team_id') // added by BelongsTo relation
             new BelongsTo(Team), // ads relation with team
         ]
     }
