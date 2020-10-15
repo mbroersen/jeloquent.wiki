@@ -1,4 +1,7 @@
 # Class
+```js
+import {Collection} from 'jeloquent';
+```
 
 Collection extends Array
 
