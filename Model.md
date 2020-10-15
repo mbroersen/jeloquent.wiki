@@ -1,4 +1,8 @@
 # Class
+```js
+import {Model} from 'jeloquent';
+```
+
 
 Model: `Model should be extended from your custom model class`
 ```js
