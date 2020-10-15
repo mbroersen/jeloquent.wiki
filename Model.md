@@ -108,19 +108,51 @@ User.ids();
 # Methods
 
 save(): `stores current model values to table`
+```js
+const user = new User();
+user.id = 1;
+user.name = 'user 1';
+user.team_id = 1;
+
+//saves user 1 in memory table
+user.save();
+```
 
 fill(data): `fills model with json data`
+```js
+//Updates local object values
+User.find(1).fill({name: 'test 2' team_id: 2});
+```
 
 toJson(fromRelation): `return json data of model and his nearest relations`
+```js
+User.find(1).toJson();
 
-belongsTo(model, foreignKey): `returns BelongsTo relation`
+//returns all fields and relations
+{id: 1, name: 'user 1', team_id: 1, team: {id: 1, name: 'team 1'}}
+```
 
-hasMany(model, foreignKey): `return HasMany relation`
 
 # Getters
 
 primaryKey: `returns value of the primary key fields split with dashes`
+```js
+User.find(1).primaryKey 
+
+//returns
+1
+```
 
 primaryKeyName: `return the combined primary key name split with dashes`
+```js
+User.find(1).primaryKeyName
 
+//returns
+['id']
+
+User.find({user_type: 'test', user_id: 1}).primaryKeyName
+
+//returns
+['user_type', 'user_id']
+```
 
