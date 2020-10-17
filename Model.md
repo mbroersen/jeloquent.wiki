@@ -40,12 +40,6 @@ addIndex(name): `adds custom index in table of field.name`
 User.addIndex('name');
 ```
 
-getIndex(): `returns all indexes of table`
-```js
-User.getIndex() 
-// returns object with indexes
-```
-
 insert(data): `insert models and filled with json data in table`
 ```js
 //insert 1 user
